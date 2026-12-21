@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+A Google Cast or AirPlay device that the Pley server casts to starts
+disabled, as Home Assistant's Google Cast and Apple TV integrations often
+show it already. Choose "Google Cast and AirPlay devices Pley casts to" in
+the options to have them start enabled, or enable one on its device page.
+Those already added stay as they are.
+
 ## 0.2.0 (2026-11-05)
 
 ### Pick what to play from your Pley library

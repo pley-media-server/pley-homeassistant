@@ -35,6 +35,7 @@ from .const import (
     DOMAIN,
     OPT_SHOWN_KINDS,
     SCOPE,
+    SHOWN_CASTS,
 )
 from .pleyclient import (
     Account,
@@ -71,7 +72,7 @@ OPTIONS_SCHEMA = vol.Schema(
     {
         vol.Optional(OPT_SHOWN_KINDS, default=[]): SelectSelector(
             SelectSelectorConfig(
-                options=DEVICE_KINDS,
+                options=[*DEVICE_KINDS, SHOWN_CASTS],
                 multiple=True,
                 mode=SelectSelectorMode.LIST,
                 translation_key="device_kind",
