@@ -36,6 +36,13 @@ DEVICE_KINDS: Final = [
     DeviceKind.BROWSER.value,
     DeviceKind.OTHER.value,
 ]
+# Chosen beside the kinds: the Google Cast and AirPlay devices the server
+# plays on itself, whatever their kind. Home Assistant's Google Cast and
+# Apple TV integrations often show those devices already, so theirs start
+# disabled unless this is chosen.
+SHOWN_CASTS: Final = "cast"
+# How the device IDs of those devices start.
+SERVER_CAST_PREFIXES: Final = ("cast:", "airplay:")
 
 # How often the devices are fetched again besides when the server says
 # something changed: often while something plays, so a missed event costs

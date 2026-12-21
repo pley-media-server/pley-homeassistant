@@ -68,7 +68,7 @@
     "step": {
       "init": {
         "title": "Devices shown by default",
-        "description": "Pley adds a media player for each device that plays or is ready to. Devices of the kinds chosen here start enabled; the others start disabled. This applies to devices Pley first sees from now on: enable or disable one seen before on its device page.",
+        "description": "Pley adds a media player for each device that plays or is ready to. Devices of the kinds chosen here start enabled; the others start disabled. A Google Cast or AirPlay device that the Pley server casts to starts enabled only if you choose it here, whatever its kind: Home Assistant's Google Cast and Apple TV integrations may show it already. This applies to devices Pley first sees from now on: enable or disable one seen before on its device page.",
         "data": {
           "shown_kinds": "Devices shown by default"
         },
@@ -86,7 +86,8 @@
         "tablet": "Tablets",
         "computer": "Computers",
         "browser": "Web browsers",
-        "other": "Other devices"
+        "other": "Other devices",
+        "cast": "Google Cast and AirPlay devices Pley casts to"
       }
     }
   },

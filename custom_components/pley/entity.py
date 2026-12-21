@@ -5,7 +5,13 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DEFAULT_SHOWN_KINDS, DOMAIN, OPT_SHOWN_KINDS
+from .const import (
+    DEFAULT_SHOWN_KINDS,
+    DOMAIN,
+    OPT_SHOWN_KINDS,
+    SERVER_CAST_PREFIXES,
+    SHOWN_CASTS,
+)
 from .coordinator import PleyCoordinator, PleyDevice
 from .pleyclient import DeviceKind
 
@@ -60,12 +66,18 @@ class PleyEntity(CoordinatorEntity[PleyCoordinator]):
         if device is not None:
             self._attr_device_info["name"] = self._device_name(device)
             self._attr_device_info["model"] = MODELS[self.kind]
-        # Only the kinds chosen in the options start enabled; a person
-        # enables the others they want on the device's page.
+        # Only the kinds chosen in the options start enabled, and a device
+        # the server casts to only if casts are chosen: Home Assistant may
+        # show it already. A person enables the others they want on the
+        # device's page.
         shown = coordinator.config_entry.options.get(
             OPT_SHOWN_KINDS, DEFAULT_SHOWN_KINDS
         )
-        self._attr_entity_registry_enabled_default = self.kind.value in shown
+        self._attr_entity_registry_enabled_default = (
+            SHOWN_CASTS in shown
+            if device_id.startswith(SERVER_CAST_PREFIXES)
+            else self.kind.value in shown
+        )
 
     @property
     def device(self) -> PleyDevice | None:

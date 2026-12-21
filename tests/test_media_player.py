@@ -25,7 +25,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
-from custom_components.pley.const import DOMAIN, OPT_SHOWN_KINDS
+from custom_components.pley.const import DOMAIN, OPT_SHOWN_KINDS, SHOWN_CASTS
 from custom_components.pley.media_player import PleyPlayer
 
 from .conftest import (
@@ -600,6 +600,58 @@ async def test_shown_by_kind(
     assert entity_registry.async_get(PHONE).disabled_by is None
     assert hass.states.get(PHONE).state == "paused"
     assert entity_registry.async_get(entry.entity_id).disabled_by is not None
+
+
+async def test_shown_casts(
+    hass: HomeAssistant,
+    fake_pley: FakePley,
+    mock_config_entry: MockConfigEntry,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """Test a device the server casts to starts enabled only if casts are chosen.
+
+    It does whatever its kind: Home Assistant's own integrations may show it.
+    """
+    cast = {
+        **TV_SESSION,
+        "session_id": "s-chromecast",
+        "device": "Bedroom Chromecast",
+        "device_id": "cast:bedroom-0417",
+    }
+    airplay = {
+        **OTHERS_SESSION,
+        "session_id": "s-study",
+        "device": "Study TV",
+        "device_id": "airplay:study-55aa",
+        "device_kind": "tv",
+    }
+    fake_pley.sessions = [cast]
+    fake_pley.activity = [airplay]
+    await setup_integration(hass, mock_config_entry)
+
+    for entity_id in ("media_player.bedroom_chromecast", "media_player.study_tv"):
+        entry = entity_registry.async_get(entity_id)
+        assert entry.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+
+    # Casts from now on, and not TVs: a cast device seen first after the
+    # change starts enabled, with the controls of the profile's own.
+    hass.config_entries.async_update_entry(
+        mock_config_entry, options={OPT_SHOWN_KINDS: [SHOWN_CASTS]}
+    )
+    await hass.async_block_till_done()
+    kitchen = {
+        **cast,
+        "session_id": "s-kitchen",
+        "device": "Kitchen TV",
+        "device_id": "cast:kitchen-9c21",
+    }
+    fake_pley.sessions = [cast, kitchen]
+    await _refresh(hass, mock_config_entry)
+    kitchen_tv = "media_player.kitchen_tv"
+    assert entity_registry.async_get(kitchen_tv).disabled_by is None
+    assert hass.states.get(kitchen_tv).state == "playing"
+    features = hass.states.get(kitchen_tv).attributes[ATTR_SUPPORTED_FEATURES]
+    assert features & Feature.PAUSE
 
 
 async def test_devices(

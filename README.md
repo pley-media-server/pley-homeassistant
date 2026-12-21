@@ -102,7 +102,7 @@ YAML configuration isn't supported.
 
 Option | Description
 -|-
-Devices shown by default | The kinds of device whose media player starts enabled when Pley first sees it: TVs, phones, tablets, computers, web browsers and other devices. Default is TVs. The other kinds still get a media player, disabled until you enable it on the device's page. A change applies to devices Pley sees from then on: enable or disable those seen before on their own pages.
+Devices shown by default | The kinds of device whose media player starts enabled when Pley first sees it: TVs, phones, tablets, computers, web browsers and other devices, and the Google Cast and AirPlay devices Pley casts to. Default is TVs. The other kinds still get a media player, disabled until you enable it on the device's page. A change applies to devices Pley sees from then on: enable or disable those seen before on their own pages.
 
 ### Changing the server's address
 
@@ -146,9 +146,14 @@ server's administrator.
 
 **Kinds of device.** Only TVs start enabled, unless you change the option
 above. Phones, tablets, computers, web browsers and others are added
-disabled: enable the ones you want on their device pages. A device Pley
-hasn't seen for 30 days is removed, and comes back if it plays again; one
-Pley doesn't list now can also be deleted from its device page.
+disabled: enable the ones you want on their device pages. A Google Cast
+or AirPlay device that the Pley server casts to is added disabled too,
+whatever its kind, unless you choose those devices in the option: Home
+Assistant's Google Cast and Apple TV integrations often show it already.
+Enabled, it shows what Pley plays there, with the same controls as your
+other devices, or Stop on someone else's cast. A device Pley hasn't seen
+for 30 days is removed, and comes back if it plays again; one Pley
+doesn't list now can also be deleted from its device page.
 
 ### Picking from your library
 
