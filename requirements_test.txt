@@ -2,7 +2,7 @@
 # Dependabot proposes updates. The Tests workflow also tests the minimum
 # Home Assistant version in hacs.json.
 pytest-homeassistant-custom-component==0.13.375
-ruff==0.17.7
+ruff==0.17.8
 mypy==2.4.1
 hypothesis==6.177.1
 # Home Assistant's test plugin doesn't pin it, and habluetooth 10 dropped
