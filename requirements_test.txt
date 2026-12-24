@@ -3,7 +3,7 @@
 # Home Assistant version in hacs.json.
 pytest-homeassistant-custom-component==0.13.375
 ruff==0.17.7
-mypy==2.4.1
+mypy==2.5.0
 hypothesis==6.177.1
 # Home Assistant's test plugin doesn't pin it, and habluetooth 10 dropped
 # what that plugin still patches, so every test failed in setup.
