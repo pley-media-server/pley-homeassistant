@@ -7,4 +7,4 @@ mypy==2.4.1
 hypothesis==6.177.1
 # Home Assistant's test plugin doesn't pin it, and habluetooth 10 dropped
 # what that plugin still patches, so every test failed in setup.
-habluetooth<10
+habluetooth<11
